@@ -12,6 +12,12 @@ enum UserRole {
   ADMIN
 }
 
+enum ApiKeyScope {
+  LINKS_READ
+  LINKS_WRITE
+  LINKS_ADMIN
+}
+
 model User {
   id           String   @id @default(uuid()) @db.Uuid
   name         String
@@ -23,6 +29,56 @@ model User {
   updatedAt    DateTime @updatedAt
   shortLinks   ShortLink[]
   passwordResetTokens PasswordResetToken[]
+  apiKeys      ApiKey[]
+}
+
+model ApiKey {
+  id         String        @id @default(uuid()) @db.Uuid
+  name       String
+  prefix     String        @unique
+  tokenHash  String        @unique
+  scopes     ApiKeyScope[]
+  userId     String        @db.Uuid
+  expiresAt  DateTime?
+  revokedAt  DateTime?
+  lastUsedAt DateTime?
+  createdAt  DateTime      @default(now())
+  updatedAt  DateTime      @updatedAt
+  user       User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  auditLogs  ApiAuditLog[]
+  idempotencyRecords ApiIdempotencyRecord[]
+
+  @@index([userId, revokedAt])
+  @@index([expiresAt])
+}
+
+model ApiAuditLog {
+  id         String   @id @default(uuid()) @db.Uuid
+  requestId  String   @unique
+  apiKeyId   String?  @db.Uuid
+  method     String
+  path       String
+  statusCode Int
+  createdAt  DateTime @default(now())
+  apiKey     ApiKey?  @relation(fields: [apiKeyId], references: [id], onDelete: SetNull)
+
+  @@index([apiKeyId, createdAt])
+  @@index([createdAt])
+}
+
+model ApiIdempotencyRecord {
+  id             String   @id @default(uuid()) @db.Uuid
+  apiKeyId       String   @db.Uuid
+  key            String
+  requestHash    String
+  responseStatus Int
+  responseBody   Json
+  expiresAt      DateTime
+  createdAt      DateTime @default(now())
+  apiKey         ApiKey   @relation(fields: [apiKeyId], references: [id], onDelete: Cascade)
+
+  @@unique([apiKeyId, key])
+  @@index([expiresAt])
 }
 
 model PasswordResetToken {

@@ -32,6 +32,10 @@ test.afterAll(async () => {
   });
   const ownerIds = users.map((user) => user.id);
   const links = await db.shortLink.findMany({ where: { ownerId: { in: ownerIds } }, select: { id: true } });
+  const apiKeys = await db.apiKey.findMany({ where: { userId: { in: ownerIds } }, select: { id: true } });
+  await db.apiAuditLog.deleteMany({ where: { apiKeyId: { in: apiKeys.map((key) => key.id) } } });
+  await db.apiIdempotencyRecord.deleteMany({ where: { apiKeyId: { in: apiKeys.map((key) => key.id) } } });
+  await db.apiKey.deleteMany({ where: { userId: { in: ownerIds } } });
   await db.clickEvent.deleteMany({ where: { shortLinkId: { in: links.map((link) => link.id) } } });
   await db.shortLink.deleteMany({ where: { ownerId: { in: ownerIds } } });
   await db.passwordResetToken.deleteMany({ where: { userId: { in: ownerIds } } });
@@ -88,6 +92,45 @@ test("admin cria usuário e link pela interface", async ({ page }) => {
   const response = await page.request.get(`/${slug}`, { maxRedirects: 0 });
   expect(response.status()).toBe(302);
   expect(response.headers().location).toBe("https://vati.rocks/editado");
+
+  await page.getByRole("link", { name: "API" }).click();
+  await page.getByLabel("Nome da chave").fill("Chave E2E");
+  await page.getByLabel("Ler links").check();
+  await page.getByLabel("Criar e editar links").check();
+  await page.getByRole("button", { name: "Criar chave" }).click();
+  const tokenDialog = page.getByRole("dialog", { name: "Chave criada" });
+  await expect(tokenDialog).toBeVisible();
+  const tokenLocator = tokenDialog.getByText(/^lk_live_/);
+  await expect(tokenLocator).toBeVisible();
+  const apiToken = (await tokenLocator.textContent())!.trim();
+  const apiSlug = `api-${runId}`;
+  const apiHeaders = {
+    authorization: `Bearer ${apiToken}`,
+    "idempotency-key": `e2e-${runId}`,
+  };
+  const createdByApi = await page.request.post("/api/v1/links", {
+    headers: apiHeaders,
+    data: { destinationUrl: "https://vati.rocks/api", slug: apiSlug, title: "Link via API" },
+  });
+  expect(createdByApi.status()).toBe(201);
+  const createdByApiBody = await createdByApi.json();
+  expect(createdByApiBody.data.slug).toBe(apiSlug);
+  const replayedByApi = await page.request.post("/api/v1/links", {
+    headers: apiHeaders,
+    data: { destinationUrl: "https://vati.rocks/api", slug: apiSlug, title: "Link via API" },
+  });
+  expect(replayedByApi.status()).toBe(201);
+  expect(replayedByApi.headers()["idempotency-replayed"]).toBe("true");
+  expect((await replayedByApi.json()).data.id).toBe(createdByApiBody.data.id);
+  await tokenDialog.getByRole("button", { name: "Entendi, fechar" }).click();
+  const keyRow = page.getByTestId("api-key-Chave E2E");
+  await expect(keyRow).toContainText("LINKS_READ");
+  await keyRow.getByRole("button", { name: "Revogar" }).click();
+  await expect(keyRow).toContainText("Revogada");
+  const revokedResponse = await page.request.get("/api/v1/links", {
+    headers: { authorization: `Bearer ${apiToken}` },
+  });
+  expect(revokedResponse.status()).toBe(401);
 });
 
 test("pessoa cria conta comum e redefine a própria senha", async ({ page }) => {

@@ -1,4 +1,11 @@
 const BASE62 = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+
+export class ShortLinkValidationError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "ShortLinkValidationError";
+  }
+}
 const RESERVED_SLUGS = new Set([
   "admin",
   "api",
@@ -27,9 +34,9 @@ export function generateSafeSlug(random: () => number = Math.random, length = 5)
 export function validateCustomSlug(input: string) {
   const slug = input.trim();
   if (!/^[A-Za-z0-9_-]{3,64}$/.test(slug)) {
-    throw new Error("O slug deve ter entre 3 e 64 caracteres: letras, números, - ou _.");
+    throw new ShortLinkValidationError("O slug deve ter entre 3 e 64 caracteres: letras, números, - ou _.");
   }
-  if (RESERVED_SLUGS.has(slug.toLowerCase())) throw new Error("Este slug é reservado.");
+  if (RESERVED_SLUGS.has(slug.toLowerCase())) throw new ShortLinkValidationError("Este slug é reservado.");
   return slug;
 }
 
@@ -40,13 +47,13 @@ export function validateDestinationUrl(input: string, shortUrlBase: string) {
     destination = new URL(input.trim());
     shortBase = new URL(shortUrlBase);
   } catch {
-    throw new Error("Informe uma URL válida.");
+    throw new ShortLinkValidationError("Informe uma URL válida.");
   }
   if (!["http:", "https:"].includes(destination.protocol)) {
-    throw new Error("A URL deve usar HTTP ou HTTPS.");
+    throw new ShortLinkValidationError("A URL deve usar HTTP ou HTTPS.");
   }
   if (destination.host.toLowerCase() === shortBase.host.toLowerCase()) {
-    throw new Error("A URL de destino não pode apontar para o próprio encurtador.");
+    throw new ShortLinkValidationError("A URL de destino não pode apontar para o próprio encurtador.");
   }
   return destination.toString();
 }

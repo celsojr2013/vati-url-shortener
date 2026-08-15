@@ -569,10 +569,6 @@ export type ShortLinkUncheckedUpdateManyWithoutOwnerNestedInput = {
   deleteMany?: Prisma.ShortLinkScalarWhereInput | Prisma.ShortLinkScalarWhereInput[]
 }
 
-export type NullableStringFieldUpdateOperationsInput = {
-  set?: string | null
-}
-
 export type BigIntFieldUpdateOperationsInput = {
   set?: bigint | number
   increment?: bigint | number

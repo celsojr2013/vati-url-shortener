@@ -1,21 +1,32 @@
-import type { PrismaClient } from "@/generated/prisma/client";
-import { buildShortUrl, generateSafeSlug, validateCustomSlug, validateDestinationUrl } from "@/domain/short-links";
+import type { Prisma, PrismaClient } from "@/generated/prisma/client";
+import {
+  buildShortUrl,
+  generateSafeSlug,
+  ShortLinkValidationError,
+  validateCustomSlug,
+  validateDestinationUrl,
+} from "@/domain/short-links";
 import type { Actor } from "./authorization";
 
 type LinkInput = { destinationUrl: string; slug?: string; title?: string; expiresAt?: string };
+type LinkPatchInput = Omit<Partial<LinkInput>, "title" | "expiresAt"> & {
+  title?: string | null;
+  expiresAt?: string | null;
+};
 type CreateLinkOptions = { shortUrlBase: string; random?: () => number };
+type ShortLinkDb = Pick<Prisma.TransactionClient, "shortLink">;
 
 function parseExpiresAt(value?: string) {
   const input = value?.trim();
   if (!input) return null;
   const expiresAt = new Date(input);
-  if (Number.isNaN(expiresAt.getTime())) throw new Error("Informe uma data de expiração válida.");
-  if (expiresAt <= new Date()) throw new Error("A data de expiração deve ser futura.");
+  if (Number.isNaN(expiresAt.getTime())) throw new ShortLinkValidationError("Informe uma data de expiração válida.");
+  if (expiresAt <= new Date()) throw new ShortLinkValidationError("A data de expiração deve ser futura.");
   return expiresAt;
 }
 
 export async function createShortLink(
-  db: PrismaClient,
+  db: ShortLinkDb,
   actor: Actor,
   input: LinkInput,
   options: CreateLinkOptions,
@@ -59,6 +70,34 @@ export async function updateShortLink(
       title: input.title?.trim() || null,
       slug: validateCustomSlug(input.slug ?? ""),
       expiresAt: parseExpiresAt(input.expiresAt),
+    },
+  });
+}
+
+export async function patchShortLink(
+  db: PrismaClient,
+  actor: Actor,
+  linkId: string,
+  input: LinkPatchInput,
+  options: CreateLinkOptions,
+) {
+  const existing = await db.shortLink.findFirst({
+    where: { id: linkId, deletedAt: null, ...(actor.role === "ADMIN" ? {} : { ownerId: actor.id }) },
+    select: { id: true },
+  });
+  if (!existing) throw new Error("Link não encontrado");
+
+  return db.shortLink.update({
+    where: { id: existing.id },
+    data: {
+      ...(input.destinationUrl !== undefined
+        ? { destinationUrl: validateDestinationUrl(input.destinationUrl, options.shortUrlBase) }
+        : {}),
+      ...(input.title !== undefined ? { title: input.title?.trim() || null } : {}),
+      ...(input.slug !== undefined ? { slug: validateCustomSlug(input.slug) } : {}),
+      ...(input.expiresAt !== undefined
+        ? { expiresAt: input.expiresAt === null ? null : parseExpiresAt(input.expiresAt) }
+        : {}),
     },
   });
 }

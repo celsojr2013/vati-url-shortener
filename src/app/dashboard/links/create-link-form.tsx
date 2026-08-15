@@ -1,25 +1,20 @@
 "use client";
 
-import { useRef } from "react";
 import { AddLinkRounded } from "@mui/icons-material";
 import { Button, Stack, TextField } from "@mui/material";
 import { createLinkAction } from "../actions";
 
 export function CreateLinkForm() {
-  const expiresAtRef = useRef<HTMLInputElement>(null);
-  const expiresAtIsoRef = useRef<HTMLInputElement>(null);
+  async function submit(formData: FormData) {
+    const localExpiration = String(formData.get("expiresAtLocal") ?? "");
+    formData.set("expiresAt", localExpiration ? new Date(localExpiration).toISOString() : "");
+    await createLinkAction(formData);
+  }
 
   return (
     <Stack
       component="form"
-      action={createLinkAction}
-      onSubmit={() => {
-        if (expiresAtIsoRef.current) {
-          expiresAtIsoRef.current.value = expiresAtRef.current?.value
-            ? new Date(expiresAtRef.current.value).toISOString()
-            : "";
-        }
-      }}
+      action={submit}
       direction={{ xs: "column", lg: "row" }}
       spacing={2}
     >
@@ -32,14 +27,13 @@ export function CreateLinkForm() {
         helperText="3–64 letras, números, - ou _"
       />
       <TextField
-        inputRef={expiresAtRef}
         name="expiresAtLocal"
         label="Data de expiração (opcional)"
         type="datetime-local"
         size="small"
         slotProps={{ inputLabel: { shrink: true } }}
       />
-      <input ref={expiresAtIsoRef} type="hidden" name="expiresAt" />
+
       <Button type="submit" variant="contained" startIcon={<AddLinkRounded />} sx={{ whiteSpace: "nowrap" }}>
         Criar link
       </Button>

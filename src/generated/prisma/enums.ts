@@ -15,3 +15,12 @@ export const UserRole = {
 } as const
 
 export type UserRole = (typeof UserRole)[keyof typeof UserRole]
+
+
+export const ApiKeyScope = {
+  LINKS_READ: 'LINKS_READ',
+  LINKS_WRITE: 'LINKS_WRITE',
+  LINKS_ADMIN: 'LINKS_ADMIN'
+} as const
+
+export type ApiKeyScope = (typeof ApiKeyScope)[keyof typeof ApiKeyScope]

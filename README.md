@@ -7,6 +7,7 @@ Webapp para criar, personalizar, acompanhar e redirecionar URLs curtas usando um
 - Next.js + TypeScript
 - Material UI
 - PostgreSQL
+- Redis
 - Prisma
 - Vitest + Testing Library
 - Playwright
@@ -24,6 +25,7 @@ Acesse:
 
 - App: http://localhost:3002
 - PostgreSQL: `localhost:5433` (a rede interna do Compose continua usando `db:5432`)
+- OpenAPI 3.1: http://localhost:3002/openapi.json
 
 Para encerrar:
 
@@ -57,6 +59,7 @@ docker compose up -d --build
 docker compose run --rm app npm run lint
 docker compose run --rm app npm run typecheck
 docker compose run --rm app npm test
+docker compose run --rm app npm run test:integration
 docker compose run --rm app npm run build
 ```
 
@@ -108,7 +111,9 @@ O fluxo `/forgot-password` usa tokens aleatórios de uso único, persiste apenas
 
 ### API para aplicações
 
-Ainda não há uma API externa de gestão de links. `/api/auth/*` é interno ao Auth.js e não deve ser usado por integrações. O estado atual e o contrato seguro proposto para `/api/v1` estão em [`docs/API.md`](docs/API.md).
+A API externa versionada está disponível em `/api/v1`. Crie chaves revogáveis na tela **API**, escolha escopos de leitura, escrita e administração e copie o token exibido uma única vez. A API oferece CRUD completo, status, soft delete, paginação por cursor, isolamento por proprietário, auditoria e rate limiting distribuído no Redis.
+
+O guia com exemplos cURL/TypeScript está em [`docs/API.md`](docs/API.md), e o contrato OpenAPI 3.1 é servido em [`/openapi.json`](http://localhost:3002/openapi.json). `/api/auth/*` continua sendo interno ao Auth.js e não deve ser usado por integrações.
 
 ## Variáveis de ambiente
 
@@ -122,6 +127,12 @@ A configuração de referência está em `.env.example`. Segredos reais nunca de
 | `SHORT_URL_BASE` | Origem pública dos links curtos |
 | `IP_HASH_SALT` | Salt usado para anonimizar IPs no tracking |
 | `PASSWORD_RESET_DEV_LINK` | Exibe o link de reset na interface local; deve ser `false` em produção |
+| `REDIS_URL` | Conexão Redis para rate limiting distribuído; obrigatória em produção |
+| `API_RATE_LIMIT_MAX` | Máximo de requisições por chave em cada janela |
+| `API_AUTH_RATE_LIMIT_MAX` | Máximo de tentativas de autenticação por origem em cada janela |
+| `API_RATE_LIMIT_WINDOW_SECONDS` | Duração da janela do rate limit em segundos |
+| `API_RATE_LIMIT_TIMEOUT_MS` | Timeout fail-fast de conexão/comando Redis; padrão de 1 segundo |
+| `API_IDEMPOTENCY_TTL_SECONDS` | Retenção de respostas idempotentes de criação; padrão de 24 horas |
 | `RESEND_API_KEY` | Chave do Resend para envio de redefinição em produção |
 | `RESET_EMAIL_FROM` | Remetente verificado dos e-mails de redefinição |
 | `ADMIN_NAME` | Nome opcional do primeiro administrador |
@@ -132,4 +143,4 @@ No Compose local, o app usa `http://localhost:3002` como origem pública. Em sta
 
 ## Estado atual
 
-Estão implementados autenticação, aprovação administrativa de contas, gestão multiusuário, criação e edição de links, slugs automáticos/personalizados, expiração, ativação, exclusão lógica, tracking anonimizado, QR Code com download, cópia da URL curta e redefinição segura de senha.
+Estão implementados autenticação, aprovação administrativa de contas, gestão multiusuário, criação e edição de links, slugs automáticos/personalizados, expiração, ativação, exclusão lógica, tracking anonimizado, QR Code com download, cópia da URL curta, redefinição segura de senha e API v1 completa com chaves de escopo, idempotência, auditoria, OpenAPI e rate limiting distribuído.

@@ -14,6 +14,12 @@ services:
       SHORT_URL_BASE: http://localhost:3002
       IP_HASH_SALT: local-development-salt-change-in-production
       PASSWORD_RESET_DEV_LINK: "true"
+      REDIS_URL: redis://redis:6379
+      API_RATE_LIMIT_MAX: "100"
+      API_AUTH_RATE_LIMIT_MAX: "300"
+      API_RATE_LIMIT_WINDOW_SECONDS: "60"
+      API_RATE_LIMIT_TIMEOUT_MS: "1000"
+      API_IDEMPOTENCY_TTL_SECONDS: "86400"
       WATCHPACK_POLLING: "true"
     volumes:
       - .:/app
@@ -21,6 +27,8 @@ services:
       - next_cache:/app/.next
     depends_on:
       db:
+        condition: service_healthy
+      redis:
         condition: service_healthy
 
   db:
@@ -49,6 +57,15 @@ services:
       - /var/lib/postgresql/data
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U url_shortener_test -d url_shortener_test"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+
+  redis:
+    image: redis:8-alpine
+    command: redis-server --save "" --appendonly no
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
       interval: 2s
       timeout: 3s
       retries: 15

@@ -23,6 +23,21 @@ export * from './enums.ts';
  */
 export type User = Prisma.UserModel
 /**
+ * Model ApiKey
+ * 
+ */
+export type ApiKey = Prisma.ApiKeyModel
+/**
+ * Model ApiAuditLog
+ * 
+ */
+export type ApiAuditLog = Prisma.ApiAuditLogModel
+/**
+ * Model ApiIdempotencyRecord
+ * 
+ */
+export type ApiIdempotencyRecord = Prisma.ApiIdempotencyRecordModel
+/**
  * Model PasswordResetToken
  * 
  */

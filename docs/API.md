@@ -1,141 +1,218 @@
-# API para integrações
+# API v1 para integrações
 
-## Estado atual
+A API de gestão de links está disponível em `/api/v1`. O contrato OpenAPI 3.1 executável fica em [`public/openapi.json`](../public/openapi.json) e é servido pela aplicação em `/openapi.json`.
 
-A aplicação ainda não expõe uma API de gestão de links para sistemas externos.
+## 1. Criar uma chave
 
-As rotas HTTP existentes são:
+1. Entre na interface administrativa.
+2. Acesse **API** no menu.
+3. Informe um nome, expiração opcional e os escopos necessários.
+4. Copie o token exibido no popup. Ele aparece somente uma vez.
 
-- `GET /:slug`: redirecionamento público do link curto;
-- `/api/auth/*`: endpoints internos do Auth.js para login da interface web.
+Formato do token:
 
-Os endpoints do Auth.js não são um contrato de integração e não devem ser consumidos por outros apps. Hoje, criação, edição, ativação e consulta de links acontecem por Server Actions autenticadas pela sessão da interface.
+```text
+lk_live_<prefixo>_<segredo>
+```
 
-## Contrato recomendado para a API v1
+Somente o SHA-256 do token completo é persistido. O prefixo visível serve para identificar a chave. Para rotacionar uma credencial, crie uma nova, altere o consumidor e revogue a antiga.
 
-A primeira API pública deve ser versionada em `/api/v1` e usar API keys revogáveis, nunca e-mail/senha nem cookies copiados do navegador.
+## 2. Escopos
 
-### Autenticação
+| Escopo | Permissão |
+| --- | --- |
+| `LINKS_READ` | Listar e consultar links |
+| `LINKS_WRITE` | Criar, editar, ativar, desativar e excluir links |
+| `LINKS_ADMIN` | Permitir que uma chave de usuário `ADMIN` alcance links de todos os proprietários |
+
+`LINKS_ADMIN` não substitui `LINKS_READ` ou `LINKS_WRITE`. Um administrador sem `LINKS_ADMIN` continua limitado aos próprios links. Usuários comuns não podem criar chaves com esse escopo.
+
+## 3. Autenticação
 
 ```http
-Authorization: Bearer lk_live_<token>
+Authorization: Bearer lk_live_<prefixo>_<segredo>
 Content-Type: application/json
 ```
 
-Regras de segurança:
+Chaves ausentes, inválidas, revogadas, expiradas ou pertencentes a contas inativas retornam `401` com a mesma mensagem genérica.
 
-- mostrar o token somente uma vez na criação;
-- persistir apenas o hash do token;
-- permitir nome, expiração, revogação e rotação da chave;
-- associar a chave a um usuário ativo e ao seu escopo;
-- rejeitar imediatamente chaves de usuários desativados;
-- aplicar rate limiting distribuído em produção;
-- registrar auditoria sem armazenar o token bruto.
+## 4. Endpoints
 
-### Endpoints propostos
+| Método | Endpoint | Escopo | Descrição |
+| --- | --- | --- | --- |
+| `POST` | `/api/v1/links` | `LINKS_WRITE` | Criar link |
+| `GET` | `/api/v1/links?limit=50&cursor=...` | `LINKS_READ` | Listar links com paginação por cursor |
+| `GET` | `/api/v1/links/:id` | `LINKS_READ` | Consultar link |
+| `PATCH` | `/api/v1/links/:id` | `LINKS_WRITE` | Editar campos enviados |
+| `PATCH` | `/api/v1/links/:id/status` | `LINKS_WRITE` | Ativar ou desativar |
+| `DELETE` | `/api/v1/links/:id` | `LINKS_WRITE` | Excluir logicamente |
 
-#### Criar link
+A exclusão retorna `204`. Um recurso inexistente, excluído ou pertencente a outro usuário retorna o mesmo `404`, evitando revelar sua existência.
 
-```http
-POST /api/v1/links
+### Criar
+
+```bash
+curl --request POST 'http://localhost:3002/api/v1/links' \
+  --header "Authorization: Bearer $VATI_LINKS_API_KEY" \
+  --header 'Idempotency-Key: campanha-2026-criacao-1' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "destinationUrl": "https://vati.rocks/campanha",
+    "slug": "campanha-2026",
+    "title": "Campanha 2026",
+    "expiresAt": "2030-12-31T23:59:59.000Z"
+  }'
 ```
+
+Resposta `201`:
 
 ```json
 {
-  "destinationUrl": "https://vati.rocks/campanha",
-  "slug": "campanha-2026",
-  "title": "Campanha 2026",
-  "expiresAt": "2026-12-31T23:59:59.000Z"
-}
-```
-
-Resposta `201 Created`:
-
-```json
-{
-  "id": "...",
-  "slug": "campanha-2026",
-  "shortUrl": "https://lk.vati.rocks/campanha-2026",
-  "destinationUrl": "https://vati.rocks/campanha",
-  "title": "Campanha 2026",
-  "active": true,
-  "expiresAt": "2026-12-31T23:59:59.000Z"
-}
-```
-
-#### Listar links do proprietário
-
-```http
-GET /api/v1/links?cursor=<cursor>&limit=50
-```
-
-#### Consultar um link
-
-```http
-GET /api/v1/links/:id
-```
-
-#### Editar um link
-
-```http
-PATCH /api/v1/links/:id
-```
-
-#### Ativar ou desativar
-
-```http
-PATCH /api/v1/links/:id/status
-```
-
-```json
-{ "active": false }
-```
-
-#### Excluir logicamente
-
-```http
-DELETE /api/v1/links/:id
-```
-
-### Autorização
-
-A API deve reutilizar os mesmos serviços de domínio usados pela interface:
-
-- usuário comum acessa somente seus próprios links;
-- administrador pode operar links de qualquer proprietário quando o escopo da chave permitir;
-- conta inativa não pode criar nem administrar links;
-- validações de URL, slug, expiração e rotas reservadas são idênticas às da interface.
-
-### Erros
-
-Formato recomendado:
-
-```json
-{
-  "error": {
-    "code": "INVALID_DESTINATION_URL",
-    "message": "URL de destino inválida"
+  "data": {
+    "id": "4d45b3d2-a830-41c1-b040-42ab89508a66",
+    "slug": "campanha-2026",
+    "shortUrl": "http://localhost:3002/campanha-2026",
+    "destinationUrl": "https://vati.rocks/campanha",
+    "title": "Campanha 2026",
+    "active": true,
+    "expiresAt": "2030-12-31T23:59:59.000Z",
+    "ownerId": "529708cb-d930-4376-848f-bf4c62930fdd",
+    "clickCount": "0",
+    "lastClickedAt": null,
+    "createdAt": "2026-08-14T20:00:00.000Z",
+    "updatedAt": "2026-08-14T20:00:00.000Z"
   }
 }
 ```
 
-Status principais:
+`clickCount` é uma string decimal para preservar o `BigInt` sem perda de precisão em JavaScript.
 
-- `400`: payload inválido;
-- `401`: chave ausente ou inválida;
-- `403`: chave sem escopo ou usuário inativo;
-- `404`: recurso inexistente ou pertencente a outro usuário;
-- `409`: slug já utilizado;
-- `429`: limite de requisições excedido.
+#### Idempotência
 
-## Próxima fatia recomendada
+Envie `Idempotency-Key` no `POST` para tornar retries seguros. A chave aceita de 1 a 128 caracteres alfanuméricos, `.`, `_`, `:`, ou `-`, e é isolada por API key.
 
-Para tornar essa API utilizável, ainda é necessário implementar:
+- mesma chave e mesmo payload: retorna novamente o `201` original com `Idempotency-Replayed: true`, sem criar outro link;
+- mesma chave e payload diferente: retorna `409 IDEMPOTENCY_CONFLICT`;
+- sem o header: cada chamada é uma nova criação;
+- o registro expira após `API_IDEMPOTENCY_TTL_SECONDS` (24 horas por padrão).
 
-1. modelo de API keys com hash, escopos, expiração e revogação;
-2. tela para criar e revogar chaves;
-3. middleware de autenticação da API;
-4. endpoints `/api/v1/links`;
-5. rate limiting distribuído;
-6. OpenAPI 3.1 e exemplos em cURL/TypeScript;
-7. testes de integração e E2E da gestão de chaves.
+### Listar e paginar
+
+```bash
+curl 'http://localhost:3002/api/v1/links?limit=50' \
+  --header "Authorization: Bearer $VATI_LINKS_API_KEY"
+```
+
+```json
+{
+  "data": [],
+  "meta": {
+    "limit": 50,
+    "nextCursor": null
+  }
+}
+```
+
+Quando `nextCursor` não for `null`, envie-o sem interpretar:
+
+```text
+GET /api/v1/links?limit=50&cursor=<nextCursor>
+```
+
+### Editar parcialmente
+
+Somente os campos enviados são alterados. `title: null` remove o título e `expiresAt: null` remove a expiração.
+
+```bash
+curl --request PATCH 'http://localhost:3002/api/v1/links/<id>' \
+  --header "Authorization: Bearer $VATI_LINKS_API_KEY" \
+  --header 'Content-Type: application/json' \
+  --data '{"title":"Novo título","expiresAt":null}'
+```
+
+### Alterar status
+
+```bash
+curl --request PATCH 'http://localhost:3002/api/v1/links/<id>/status' \
+  --header "Authorization: Bearer $VATI_LINKS_API_KEY" \
+  --header 'Content-Type: application/json' \
+  --data '{"active":false}'
+```
+
+### TypeScript
+
+```ts
+const response = await fetch(`${baseUrl}/api/v1/links`, {
+  method: "POST",
+  headers: {
+    Authorization: `Bearer ${process.env.VATI_LINKS_API_KEY}`,
+    "Idempotency-Key": crypto.randomUUID(),
+    "Content-Type": "application/json",
+  },
+  body: JSON.stringify({
+    destinationUrl: "https://vati.rocks/campanha",
+    slug: "campanha-2026",
+  }),
+});
+
+if (!response.ok) {
+  const failure = await response.json();
+  throw new Error(`${failure.error.code}: ${failure.error.message} (${failure.error.requestId})`);
+}
+
+const { data: link } = await response.json();
+```
+
+Nunca envie a chave para código client-side ou bundle do navegador. Integrações web devem chamar a API a partir de um backend/BFF.
+
+## 5. Erros
+
+```json
+{
+  "error": {
+    "code": "INVALID_REQUEST",
+    "message": "URL de destino inválida",
+    "requestId": "f9f14389-304f-46e9-aeb1-31081a105d63"
+  }
+}
+```
+
+| Status | Códigos principais |
+| --- | --- |
+| `400` | `INVALID_REQUEST`, `INVALID_JSON` |
+| `401` | `UNAUTHORIZED` |
+| `403` | `INSUFFICIENT_SCOPE` |
+| `404` | `NOT_FOUND` |
+| `409` | `SLUG_ALREADY_EXISTS`, `IDEMPOTENCY_CONFLICT` |
+| `429` | `RATE_LIMIT_EXCEEDED` |
+| `503` | `RATE_LIMIT_UNAVAILABLE` |
+
+Toda resposta inclui `X-Request-Id`. Respostas autenticadas também incluem `X-RateLimit-Limit`, `X-RateLimit-Remaining` e `X-RateLimit-Reset`. Em `429`, respeite `Retry-After`.
+
+## 6. Rate limiting e auditoria
+
+O limite é distribuído no Redis por origem antes da autenticação e por chave após uma autenticação válida, configurado por:
+
+- `REDIS_URL`;
+- `API_RATE_LIMIT_MAX` (padrão `100`);
+- `API_AUTH_RATE_LIMIT_MAX` (padrão `300`);
+- `API_RATE_LIMIT_WINDOW_SECONDS` (padrão `60`);
+- `API_RATE_LIMIT_TIMEOUT_MS` (padrão `1000`, limitado entre `100` e `5000`).
+
+Respostas idempotentes são mantidas no PostgreSQL por `API_IDEMPOTENCY_TTL_SECONDS` (padrão `86400`).
+
+Em produção, a ausência, indisponibilidade ou timeout do Redis bloqueia a API com `503` (fail-closed). A offline queue é desativada para evitar requisições penduradas. Desenvolvimento sem `REDIS_URL` usa fallback em memória. O proxy de produção deve sobrescrever `X-Forwarded-For` para que o limite pré-autenticação represente a origem real.
+
+Cada requisição autenticada registra no PostgreSQL apenas chave, `requestId`, método, path sem query string, status e data. Token, headers, body e parâmetros de query não são registrados.
+
+## 7. Regras compartilhadas
+
+A API reutiliza os mesmos serviços da interface:
+
+- validação de URL e bloqueio de loops para o próprio encurtador;
+- formato e lista reservada de slugs;
+- unicidade global do slug;
+- expiração futura;
+- soft delete;
+- isolamento por proprietário;
+- revalidação imediata do usuário ativo em cada chamada.

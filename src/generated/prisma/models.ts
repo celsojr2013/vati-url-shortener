@@ -9,6 +9,9 @@
  * 🟢 You can import this file directly.
  */
 export type * from './models/User.ts'
+export type * from './models/ApiKey.ts'
+export type * from './models/ApiAuditLog.ts'
+export type * from './models/ApiIdempotencyRecord.ts'
 export type * from './models/PasswordResetToken.ts'
 export type * from './models/ShortLink.ts'
 export type * from './models/ClickEvent.ts'

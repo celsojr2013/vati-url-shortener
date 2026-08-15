@@ -1,0 +1,223 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "vati.links API",
+    "version": "1.0.0",
+    "description": "API versionada para gestão de links curtos. Crie uma chave em /dashboard/api-keys e envie-a como Bearer token."
+  },
+  "servers": [
+    { "url": "http://localhost:3002", "description": "Desenvolvimento local" },
+    { "url": "https://lk.vati.rocks", "description": "Produção (exemplo)" }
+  ],
+  "security": [{ "bearerAuth": [] }],
+  "paths": {
+    "/api/v1/links": {
+      "get": {
+        "operationId": "listLinks",
+        "summary": "Lista links visíveis para a chave",
+        "x-required-scope": "LINKS_READ",
+        "parameters": [
+          { "name": "limit", "in": "query", "schema": { "type": "integer", "minimum": 1, "maximum": 100, "default": 50 } },
+          { "name": "cursor", "in": "query", "schema": { "type": "string" }, "description": "Cursor opaco retornado em meta.nextCursor" }
+        ],
+        "responses": {
+          "200": {
+            "description": "Página de links",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/LinkPage" } } }
+          },
+          "401": { "$ref": "#/components/responses/Unauthorized" },
+          "403": { "$ref": "#/components/responses/Forbidden" },
+          "429": { "$ref": "#/components/responses/RateLimited" },
+          "503": { "$ref": "#/components/responses/ServiceUnavailable" }
+        }
+      },
+      "post": {
+        "operationId": "createLink",
+        "summary": "Cria um link curto",
+        "x-required-scope": "LINKS_WRITE",
+        "parameters": [{ "$ref": "#/components/parameters/IdempotencyKey" }],
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": { "$ref": "#/components/schemas/CreateLink" } } }
+        },
+        "responses": {
+          "201": {
+            "description": "Link criado",
+            "headers": { "Idempotency-Replayed": { "description": "true quando a resposta original foi reproduzida", "schema": { "type": "boolean" } } },
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/LinkResponse" } } }
+          },
+          "400": { "$ref": "#/components/responses/BadRequest" },
+          "401": { "$ref": "#/components/responses/Unauthorized" },
+          "403": { "$ref": "#/components/responses/Forbidden" },
+          "409": { "$ref": "#/components/responses/Conflict" },
+          "429": { "$ref": "#/components/responses/RateLimited" },
+          "503": { "$ref": "#/components/responses/ServiceUnavailable" }
+        }
+      }
+    },
+    "/api/v1/links/{id}": {
+      "parameters": [{ "$ref": "#/components/parameters/LinkId" }],
+      "get": {
+        "operationId": "getLink",
+        "summary": "Consulta um link",
+        "x-required-scope": "LINKS_READ",
+        "responses": {
+          "200": { "description": "Link encontrado", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/LinkResponse" } } } },
+          "401": { "$ref": "#/components/responses/Unauthorized" },
+          "403": { "$ref": "#/components/responses/Forbidden" },
+          "404": { "$ref": "#/components/responses/NotFound" },
+          "429": { "$ref": "#/components/responses/RateLimited" },
+          "503": { "$ref": "#/components/responses/ServiceUnavailable" }
+        }
+      },
+      "patch": {
+        "operationId": "updateLink",
+        "summary": "Edita parcialmente um link",
+        "x-required-scope": "LINKS_WRITE",
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/UpdateLink" } } } },
+        "responses": {
+          "200": { "description": "Link editado", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/LinkResponse" } } } },
+          "400": { "$ref": "#/components/responses/BadRequest" },
+          "401": { "$ref": "#/components/responses/Unauthorized" },
+          "403": { "$ref": "#/components/responses/Forbidden" },
+          "404": { "$ref": "#/components/responses/NotFound" },
+          "409": { "$ref": "#/components/responses/Conflict" },
+          "429": { "$ref": "#/components/responses/RateLimited" },
+          "503": { "$ref": "#/components/responses/ServiceUnavailable" }
+        }
+      },
+      "delete": {
+        "operationId": "deleteLink",
+        "summary": "Exclui logicamente um link",
+        "x-required-scope": "LINKS_WRITE",
+        "responses": {
+          "204": { "description": "Link excluído" },
+          "401": { "$ref": "#/components/responses/Unauthorized" },
+          "403": { "$ref": "#/components/responses/Forbidden" },
+          "404": { "$ref": "#/components/responses/NotFound" },
+          "429": { "$ref": "#/components/responses/RateLimited" },
+          "503": { "$ref": "#/components/responses/ServiceUnavailable" }
+        }
+      }
+    },
+    "/api/v1/links/{id}/status": {
+      "parameters": [{ "$ref": "#/components/parameters/LinkId" }],
+      "patch": {
+        "operationId": "setLinkStatus",
+        "summary": "Ativa ou desativa um link",
+        "x-required-scope": "LINKS_WRITE",
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/LinkStatus" } } } },
+        "responses": {
+          "200": { "description": "Status atualizado", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/LinkResponse" } } } },
+          "400": { "$ref": "#/components/responses/BadRequest" },
+          "401": { "$ref": "#/components/responses/Unauthorized" },
+          "403": { "$ref": "#/components/responses/Forbidden" },
+          "404": { "$ref": "#/components/responses/NotFound" },
+          "429": { "$ref": "#/components/responses/RateLimited" },
+          "503": { "$ref": "#/components/responses/ServiceUnavailable" }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": { "type": "http", "scheme": "bearer", "bearerFormat": "vati.links API key" }
+    },
+    "parameters": {
+      "LinkId": { "name": "id", "in": "path", "required": true, "schema": { "type": "string", "format": "uuid" } },
+      "IdempotencyKey": { "name": "Idempotency-Key", "in": "header", "required": false, "description": "Torna retries de criação seguros por 24 horas", "schema": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[A-Za-z0-9._:-]+$" } }
+    },
+    "schemas": {
+      "CreateLink": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["destinationUrl"],
+        "properties": {
+          "destinationUrl": { "type": "string", "format": "uri", "maxLength": 2048, "examples": ["https://vati.rocks/campanha"] },
+          "slug": { "type": "string", "minLength": 3, "maxLength": 64, "pattern": "^[A-Za-z0-9_-]+$", "examples": ["campanha-2026"] },
+          "title": { "type": "string", "maxLength": 200, "examples": ["Campanha 2026"] },
+          "expiresAt": { "type": "string", "format": "date-time", "examples": ["2030-12-31T23:59:59.000Z"] }
+        }
+      },
+      "UpdateLink": {
+        "type": "object",
+        "additionalProperties": false,
+        "minProperties": 1,
+        "properties": {
+          "destinationUrl": { "type": "string", "format": "uri", "maxLength": 2048 },
+          "slug": { "type": "string", "minLength": 3, "maxLength": 64, "pattern": "^[A-Za-z0-9_-]+$" },
+          "title": { "type": ["string", "null"], "maxLength": 200 },
+          "expiresAt": { "type": ["string", "null"], "format": "date-time" }
+        }
+      },
+      "LinkStatus": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["active"],
+        "properties": { "active": { "type": "boolean" } }
+      },
+      "Link": {
+        "type": "object",
+        "required": ["id", "slug", "shortUrl", "destinationUrl", "title", "active", "expiresAt", "ownerId", "clickCount", "lastClickedAt", "createdAt", "updatedAt"],
+        "properties": {
+          "id": { "type": "string", "format": "uuid" },
+          "slug": { "type": "string" },
+          "shortUrl": { "type": "string", "format": "uri" },
+          "destinationUrl": { "type": "string", "format": "uri" },
+          "title": { "type": ["string", "null"] },
+          "active": { "type": "boolean" },
+          "expiresAt": { "type": ["string", "null"], "format": "date-time" },
+          "ownerId": { "type": "string", "format": "uuid" },
+          "clickCount": { "type": "string", "pattern": "^[0-9]+$", "description": "String decimal para preservar BigInt sem perda" },
+          "lastClickedAt": { "type": ["string", "null"], "format": "date-time" },
+          "createdAt": { "type": "string", "format": "date-time" },
+          "updatedAt": { "type": "string", "format": "date-time" }
+        }
+      },
+      "LinkResponse": {
+        "type": "object",
+        "required": ["data"],
+        "properties": { "data": { "$ref": "#/components/schemas/Link" } }
+      },
+      "LinkPage": {
+        "type": "object",
+        "required": ["data", "meta"],
+        "properties": {
+          "data": { "type": "array", "items": { "$ref": "#/components/schemas/Link" } },
+          "meta": {
+            "type": "object",
+            "required": ["limit", "nextCursor"],
+            "properties": {
+              "limit": { "type": "integer" },
+              "nextCursor": { "type": ["string", "null"] }
+            }
+          }
+        }
+      },
+      "Error": {
+        "type": "object",
+        "required": ["error"],
+        "properties": {
+          "error": {
+            "type": "object",
+            "required": ["code", "message", "requestId"],
+            "properties": {
+              "code": { "type": "string" },
+              "message": { "type": "string" },
+              "requestId": { "type": "string", "format": "uuid" }
+            }
+          }
+        }
+      }
+    },
+    "responses": {
+      "BadRequest": { "description": "Payload ou parâmetro inválido", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" } } } },
+      "Unauthorized": { "description": "Chave ausente, inválida, revogada, expirada ou pertencente a usuário inativo", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" } } } },
+      "Forbidden": { "description": "Escopo insuficiente", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" } } } },
+      "NotFound": { "description": "Recurso inexistente ou pertencente a outro usuário", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" } } } },
+      "Conflict": { "description": "Slug já utilizado ou chave idempotente reutilizada com payload diferente", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" } } } },
+      "RateLimited": { "description": "Limite excedido; respeite Retry-After", "headers": { "Retry-After": { "schema": { "type": "integer" } } }, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" } } } },
+      "ServiceUnavailable": { "description": "Rate limiting distribuído indisponível em produção", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" } } } }
+    }
+  }
+}
