@@ -89,15 +89,17 @@ describe("persistência de usuários", () => {
     const click = await db.clickEvent.create({
       data: {
         shortLinkId: link.id,
-        referrer: "https://example.com",
-        userAgent: "vitest",
-        ipHash: "hash-anonimo",
+        referrerHost: "example.com",
+        deviceType: "DESKTOP",
+        browserFamily: "Firefox",
+        visitorDayHash: "a".repeat(64),
       },
       include: { shortLink: true },
     });
 
     expect(click.shortLink.deletedAt).toEqual(deletedAt);
     expect(click.clickedAt).toBeInstanceOf(Date);
-    expect(click.ipHash).toBe("hash-anonimo");
+    expect(click.referrerHost).toBe("example.com");
+    expect(click.visitorDayHash).toBe("a".repeat(64));
   });
 });

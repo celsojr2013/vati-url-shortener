@@ -24,3 +24,14 @@ export const ApiKeyScope = {
 } as const
 
 export type ApiKeyScope = (typeof ApiKeyScope)[keyof typeof ApiKeyScope]
+
+
+export const ClickDeviceType = {
+  UNKNOWN: 'UNKNOWN',
+  DESKTOP: 'DESKTOP',
+  MOBILE: 'MOBILE',
+  TABLET: 'TABLET',
+  BOT: 'BOT'
+} as const
+
+export type ClickDeviceType = (typeof ClickDeviceType)[keyof typeof ClickDeviceType]

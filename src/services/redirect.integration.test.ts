@@ -18,6 +18,45 @@ describe("resolução pública de links", () => {
     expect(await db.shortLink.findUnique({ where: { slug: "publico" } })).toMatchObject({ clickCount: 1n });
   });
 
+  it("registra um evento reduzido para cada clique válido", async () => {
+    const owner = await db.user.create({ data: { name: "Owner", email: "tracking@vati.rocks", passwordHash: "hash" } });
+    const link = await db.shortLink.create({
+      data: { slug: "rastreado", destinationUrl: "https://vati.rocks", ownerId: owner.id },
+    });
+
+    await resolveShortLink(db, "rastreado", {
+      countryCode: "BR",
+      regionCode: "SP",
+      deviceType: "MOBILE",
+      osFamily: "iOS",
+      browserFamily: "Safari",
+      referrerHost: "www.instagram.com",
+      language: "pt-BR",
+      utmSource: "instagram",
+      utmMedium: "social",
+      utmCampaign: "verao",
+      utmContent: "story-a",
+      isBot: false,
+      visitorDayHash: "a".repeat(64),
+    });
+
+    const event = await db.clickEvent.findFirst({ where: { shortLinkId: link.id } });
+    expect(event).toMatchObject({
+      countryCode: "BR",
+      regionCode: "SP",
+      deviceType: "MOBILE",
+      osFamily: "iOS",
+      browserFamily: "Safari",
+      referrerHost: "www.instagram.com",
+      language: "pt-BR",
+      utmSource: "instagram",
+      isBot: false,
+      visitorDayHash: "a".repeat(64),
+    });
+    expect(event).not.toHaveProperty("userAgent");
+    expect(event).not.toHaveProperty("ipHash");
+  });
+
   it("distingue link inexistente de link indisponível", async () => {
     const owner = await db.user.create({ data: { name: "Owner", email: "owner@vati.rocks", passwordHash: "hash" } });
     await db.shortLink.create({ data: { slug: "inativo", destinationUrl: "https://vati.rocks", ownerId: owner.id, active: false } });

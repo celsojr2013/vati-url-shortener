@@ -109,6 +109,12 @@ Pessoas podem solicitar uma conta em `/signup`, mas todo autocadastro nasce com 
 
 O fluxo `/forgot-password` usa tokens aleatórios de uso único, persiste apenas seu hash e expira em 30 minutos. No Compose local, `PASSWORD_RESET_DEV_LINK=true` mostra o link na tela para desenvolvimento. Em produção, mantenha essa opção desativada e configure `RESEND_API_KEY` e `RESET_EMAIL_FROM` para envio por e-mail.
 
+### Analytics sem cookies
+
+Cada redirecionamento válido alimenta a tela **Estatísticas** com cliques totais, eventos analisados, visitantes únicos por dia, humanos/bots e rankings de país, região, dispositivo, navegador, sistema operacional, hostname de origem e campanha UTM. Os cards dos links e QR Codes possuem acesso direto ao filtro correspondente.
+
+O processamento não persiste IP, User-Agent ou URL completa de referência. O identificador de visitante é um HMAC pseudônimo que usa somente o prefixo de rede e muda diariamente. Eventos expiram por padrão em 90 dias. Consulte [`docs/PRIVACY.md`](docs/PRIVACY.md) para dados coletados, configuração de proxy e limitações de precisão/LGPD.
+
 ### API para aplicações
 
 A API externa versionada está disponível em `/api/v1`. Crie chaves revogáveis na tela **API**, escolha escopos de leitura, escrita e administração e copie o token exibido uma única vez. A API oferece CRUD completo, status, soft delete, paginação por cursor, isolamento por proprietário, auditoria e rate limiting distribuído no Redis.
@@ -125,7 +131,10 @@ A configuração de referência está em `.env.example`. Segredos reais nunca de
 | `AUTH_SECRET` | Assinatura das sessões |
 | `APP_URL` | Origem da interface administrativa |
 | `SHORT_URL_BASE` | Origem pública dos links curtos |
-| `IP_HASH_SALT` | Salt usado para anonimizar IPs no tracking |
+| `IP_HASH_SALT` | Segredo do HMAC diário usado na estimativa pseudonimizada de visitantes |
+| `TRACKING_TRUST_PROXY_IP_HEADERS` | Aceita IP encaminhado apenas de proxy confiável; padrão `false` |
+| `TRACKING_TRUST_PROXY_GEO_HEADERS` | Aceita país/região apenas de proxy confiável; padrão `false` |
+| `CLICK_EVENT_RETENTION_DAYS` | Retenção dos eventos anônimos; padrão de 90 dias |
 | `PASSWORD_RESET_DEV_LINK` | Exibe o link de reset na interface local; deve ser `false` em produção |
 | `REDIS_URL` | Conexão Redis para rate limiting distribuído; obrigatória em produção |
 | `API_RATE_LIMIT_MAX` | Máximo de requisições por chave em cada janela |
@@ -143,4 +152,4 @@ No Compose local, o app usa `http://localhost:3002` como origem pública. Em sta
 
 ## Estado atual
 
-Estão implementados autenticação, aprovação administrativa de contas, gestão multiusuário, criação e edição de links, slugs automáticos/personalizados, expiração, ativação, exclusão lógica, tracking anonimizado, QR Code com download, cópia da URL curta, redefinição segura de senha e API v1 completa com chaves de escopo, idempotência, auditoria, OpenAPI e rate limiting distribuído.
+Estão implementados autenticação, aprovação administrativa de contas, gestão multiusuário, criação e edição de links, slugs automáticos/personalizados, expiração, ativação, exclusão lógica, analytics privacy-first sem cookies, QR Code com download, cópia da URL curta, redefinição segura de senha e API v1 completa com chaves de escopo, idempotência, auditoria, OpenAPI e rate limiting distribuído.

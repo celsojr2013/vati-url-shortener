@@ -28,27 +28,57 @@ export type ClickEventMinAggregateOutputType = {
   id: string | null
   shortLinkId: string | null
   clickedAt: Date | null
-  referrer: string | null
-  userAgent: string | null
-  ipHash: string | null
+  countryCode: string | null
+  regionCode: string | null
+  deviceType: $Enums.ClickDeviceType | null
+  osFamily: string | null
+  browserFamily: string | null
+  referrerHost: string | null
+  language: string | null
+  utmSource: string | null
+  utmMedium: string | null
+  utmCampaign: string | null
+  utmContent: string | null
+  isBot: boolean | null
+  visitorDayHash: string | null
 }
 
 export type ClickEventMaxAggregateOutputType = {
   id: string | null
   shortLinkId: string | null
   clickedAt: Date | null
-  referrer: string | null
-  userAgent: string | null
-  ipHash: string | null
+  countryCode: string | null
+  regionCode: string | null
+  deviceType: $Enums.ClickDeviceType | null
+  osFamily: string | null
+  browserFamily: string | null
+  referrerHost: string | null
+  language: string | null
+  utmSource: string | null
+  utmMedium: string | null
+  utmCampaign: string | null
+  utmContent: string | null
+  isBot: boolean | null
+  visitorDayHash: string | null
 }
 
 export type ClickEventCountAggregateOutputType = {
   id: number
   shortLinkId: number
   clickedAt: number
-  referrer: number
-  userAgent: number
-  ipHash: number
+  countryCode: number
+  regionCode: number
+  deviceType: number
+  osFamily: number
+  browserFamily: number
+  referrerHost: number
+  language: number
+  utmSource: number
+  utmMedium: number
+  utmCampaign: number
+  utmContent: number
+  isBot: number
+  visitorDayHash: number
   _all: number
 }
 
@@ -57,27 +87,57 @@ export type ClickEventMinAggregateInputType = {
   id?: true
   shortLinkId?: true
   clickedAt?: true
-  referrer?: true
-  userAgent?: true
-  ipHash?: true
+  countryCode?: true
+  regionCode?: true
+  deviceType?: true
+  osFamily?: true
+  browserFamily?: true
+  referrerHost?: true
+  language?: true
+  utmSource?: true
+  utmMedium?: true
+  utmCampaign?: true
+  utmContent?: true
+  isBot?: true
+  visitorDayHash?: true
 }
 
 export type ClickEventMaxAggregateInputType = {
   id?: true
   shortLinkId?: true
   clickedAt?: true
-  referrer?: true
-  userAgent?: true
-  ipHash?: true
+  countryCode?: true
+  regionCode?: true
+  deviceType?: true
+  osFamily?: true
+  browserFamily?: true
+  referrerHost?: true
+  language?: true
+  utmSource?: true
+  utmMedium?: true
+  utmCampaign?: true
+  utmContent?: true
+  isBot?: true
+  visitorDayHash?: true
 }
 
 export type ClickEventCountAggregateInputType = {
   id?: true
   shortLinkId?: true
   clickedAt?: true
-  referrer?: true
-  userAgent?: true
-  ipHash?: true
+  countryCode?: true
+  regionCode?: true
+  deviceType?: true
+  osFamily?: true
+  browserFamily?: true
+  referrerHost?: true
+  language?: true
+  utmSource?: true
+  utmMedium?: true
+  utmCampaign?: true
+  utmContent?: true
+  isBot?: true
+  visitorDayHash?: true
   _all?: true
 }
 
@@ -157,9 +217,19 @@ export type ClickEventGroupByOutputType = {
   id: string
   shortLinkId: string
   clickedAt: Date
-  referrer: string | null
-  userAgent: string | null
-  ipHash: string | null
+  countryCode: string | null
+  regionCode: string | null
+  deviceType: $Enums.ClickDeviceType
+  osFamily: string | null
+  browserFamily: string | null
+  referrerHost: string | null
+  language: string | null
+  utmSource: string | null
+  utmMedium: string | null
+  utmCampaign: string | null
+  utmContent: string | null
+  isBot: boolean
+  visitorDayHash: string | null
   _count: ClickEventCountAggregateOutputType | null
   _min: ClickEventMinAggregateOutputType | null
   _max: ClickEventMaxAggregateOutputType | null
@@ -187,9 +257,19 @@ export type ClickEventWhereInput = {
   id?: Prisma.UuidFilter<"ClickEvent"> | string
   shortLinkId?: Prisma.UuidFilter<"ClickEvent"> | string
   clickedAt?: Prisma.DateTimeFilter<"ClickEvent"> | Date | string
-  referrer?: Prisma.StringNullableFilter<"ClickEvent"> | string | null
-  userAgent?: Prisma.StringNullableFilter<"ClickEvent"> | string | null
-  ipHash?: Prisma.StringNullableFilter<"ClickEvent"> | string | null
+  countryCode?: Prisma.StringNullableFilter<"ClickEvent"> | string | null
+  regionCode?: Prisma.StringNullableFilter<"ClickEvent"> | string | null
+  deviceType?: Prisma.EnumClickDeviceTypeFilter<"ClickEvent"> | $Enums.ClickDeviceType
+  osFamily?: Prisma.StringNullableFilter<"ClickEvent"> | string | null
+  browserFamily?: Prisma.StringNullableFilter<"ClickEvent"> | string | null
+  referrerHost?: Prisma.StringNullableFilter<"ClickEvent"> | string | null
+  language?: Prisma.StringNullableFilter<"ClickEvent"> | string | null
+  utmSource?: Prisma.StringNullableFilter<"ClickEvent"> | string | null
+  utmMedium?: Prisma.StringNullableFilter<"ClickEvent"> | string | null
+  utmCampaign?: Prisma.StringNullableFilter<"ClickEvent"> | string | null
+  utmContent?: Prisma.StringNullableFilter<"ClickEvent"> | string | null
+  isBot?: Prisma.BoolFilter<"ClickEvent"> | boolean
+  visitorDayHash?: Prisma.StringNullableFilter<"ClickEvent"> | string | null
   shortLink?: Prisma.XOR<Prisma.ShortLinkScalarRelationFilter, Prisma.ShortLinkWhereInput>
 }
 
@@ -197,9 +277,19 @@ export type ClickEventOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   shortLinkId?: Prisma.SortOrder
   clickedAt?: Prisma.SortOrder
-  referrer?: Prisma.SortOrderInput | Prisma.SortOrder
-  userAgent?: Prisma.SortOrderInput | Prisma.SortOrder
-  ipHash?: Prisma.SortOrderInput | Prisma.SortOrder
+  countryCode?: Prisma.SortOrderInput | Prisma.SortOrder
+  regionCode?: Prisma.SortOrderInput | Prisma.SortOrder
+  deviceType?: Prisma.SortOrder
+  osFamily?: Prisma.SortOrderInput | Prisma.SortOrder
+  browserFamily?: Prisma.SortOrderInput | Prisma.SortOrder
+  referrerHost?: Prisma.SortOrderInput | Prisma.SortOrder
+  language?: Prisma.SortOrderInput | Prisma.SortOrder
+  utmSource?: Prisma.SortOrderInput | Prisma.SortOrder
+  utmMedium?: Prisma.SortOrderInput | Prisma.SortOrder
+  utmCampaign?: Prisma.SortOrderInput | Prisma.SortOrder
+  utmContent?: Prisma.SortOrderInput | Prisma.SortOrder
+  isBot?: Prisma.SortOrder
+  visitorDayHash?: Prisma.SortOrderInput | Prisma.SortOrder
   shortLink?: Prisma.ShortLinkOrderByWithRelationInput
 }
 
@@ -210,9 +300,19 @@ export type ClickEventWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.ClickEventWhereInput | Prisma.ClickEventWhereInput[]
   shortLinkId?: Prisma.UuidFilter<"ClickEvent"> | string
   clickedAt?: Prisma.DateTimeFilter<"ClickEvent"> | Date | string
-  referrer?: Prisma.StringNullableFilter<"ClickEvent"> | string | null
-  userAgent?: Prisma.StringNullableFilter<"ClickEvent"> | string | null
-  ipHash?: Prisma.StringNullableFilter<"ClickEvent"> | string | null
+  countryCode?: Prisma.StringNullableFilter<"ClickEvent"> | string | null
+  regionCode?: Prisma.StringNullableFilter<"ClickEvent"> | string | null
+  deviceType?: Prisma.EnumClickDeviceTypeFilter<"ClickEvent"> | $Enums.ClickDeviceType
+  osFamily?: Prisma.StringNullableFilter<"ClickEvent"> | string | null
+  browserFamily?: Prisma.StringNullableFilter<"ClickEvent"> | string | null
+  referrerHost?: Prisma.StringNullableFilter<"ClickEvent"> | string | null
+  language?: Prisma.StringNullableFilter<"ClickEvent"> | string | null
+  utmSource?: Prisma.StringNullableFilter<"ClickEvent"> | string | null
+  utmMedium?: Prisma.StringNullableFilter<"ClickEvent"> | string | null
+  utmCampaign?: Prisma.StringNullableFilter<"ClickEvent"> | string | null
+  utmContent?: Prisma.StringNullableFilter<"ClickEvent"> | string | null
+  isBot?: Prisma.BoolFilter<"ClickEvent"> | boolean
+  visitorDayHash?: Prisma.StringNullableFilter<"ClickEvent"> | string | null
   shortLink?: Prisma.XOR<Prisma.ShortLinkScalarRelationFilter, Prisma.ShortLinkWhereInput>
 }, "id">
 
@@ -220,9 +320,19 @@ export type ClickEventOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   shortLinkId?: Prisma.SortOrder
   clickedAt?: Prisma.SortOrder
-  referrer?: Prisma.SortOrderInput | Prisma.SortOrder
-  userAgent?: Prisma.SortOrderInput | Prisma.SortOrder
-  ipHash?: Prisma.SortOrderInput | Prisma.SortOrder
+  countryCode?: Prisma.SortOrderInput | Prisma.SortOrder
+  regionCode?: Prisma.SortOrderInput | Prisma.SortOrder
+  deviceType?: Prisma.SortOrder
+  osFamily?: Prisma.SortOrderInput | Prisma.SortOrder
+  browserFamily?: Prisma.SortOrderInput | Prisma.SortOrder
+  referrerHost?: Prisma.SortOrderInput | Prisma.SortOrder
+  language?: Prisma.SortOrderInput | Prisma.SortOrder
+  utmSource?: Prisma.SortOrderInput | Prisma.SortOrder
+  utmMedium?: Prisma.SortOrderInput | Prisma.SortOrder
+  utmCampaign?: Prisma.SortOrderInput | Prisma.SortOrder
+  utmContent?: Prisma.SortOrderInput | Prisma.SortOrder
+  isBot?: Prisma.SortOrder
+  visitorDayHash?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.ClickEventCountOrderByAggregateInput
   _max?: Prisma.ClickEventMaxOrderByAggregateInput
   _min?: Prisma.ClickEventMinOrderByAggregateInput
@@ -235,17 +345,37 @@ export type ClickEventScalarWhereWithAggregatesInput = {
   id?: Prisma.UuidWithAggregatesFilter<"ClickEvent"> | string
   shortLinkId?: Prisma.UuidWithAggregatesFilter<"ClickEvent"> | string
   clickedAt?: Prisma.DateTimeWithAggregatesFilter<"ClickEvent"> | Date | string
-  referrer?: Prisma.StringNullableWithAggregatesFilter<"ClickEvent"> | string | null
-  userAgent?: Prisma.StringNullableWithAggregatesFilter<"ClickEvent"> | string | null
-  ipHash?: Prisma.StringNullableWithAggregatesFilter<"ClickEvent"> | string | null
+  countryCode?: Prisma.StringNullableWithAggregatesFilter<"ClickEvent"> | string | null
+  regionCode?: Prisma.StringNullableWithAggregatesFilter<"ClickEvent"> | string | null
+  deviceType?: Prisma.EnumClickDeviceTypeWithAggregatesFilter<"ClickEvent"> | $Enums.ClickDeviceType
+  osFamily?: Prisma.StringNullableWithAggregatesFilter<"ClickEvent"> | string | null
+  browserFamily?: Prisma.StringNullableWithAggregatesFilter<"ClickEvent"> | string | null
+  referrerHost?: Prisma.StringNullableWithAggregatesFilter<"ClickEvent"> | string | null
+  language?: Prisma.StringNullableWithAggregatesFilter<"ClickEvent"> | string | null
+  utmSource?: Prisma.StringNullableWithAggregatesFilter<"ClickEvent"> | string | null
+  utmMedium?: Prisma.StringNullableWithAggregatesFilter<"ClickEvent"> | string | null
+  utmCampaign?: Prisma.StringNullableWithAggregatesFilter<"ClickEvent"> | string | null
+  utmContent?: Prisma.StringNullableWithAggregatesFilter<"ClickEvent"> | string | null
+  isBot?: Prisma.BoolWithAggregatesFilter<"ClickEvent"> | boolean
+  visitorDayHash?: Prisma.StringNullableWithAggregatesFilter<"ClickEvent"> | string | null
 }
 
 export type ClickEventCreateInput = {
   id?: string
   clickedAt?: Date | string
-  referrer?: string | null
-  userAgent?: string | null
-  ipHash?: string | null
+  countryCode?: string | null
+  regionCode?: string | null
+  deviceType?: $Enums.ClickDeviceType
+  osFamily?: string | null
+  browserFamily?: string | null
+  referrerHost?: string | null
+  language?: string | null
+  utmSource?: string | null
+  utmMedium?: string | null
+  utmCampaign?: string | null
+  utmContent?: string | null
+  isBot?: boolean
+  visitorDayHash?: string | null
   shortLink: Prisma.ShortLinkCreateNestedOneWithoutClickEventsInput
 }
 
@@ -253,17 +383,37 @@ export type ClickEventUncheckedCreateInput = {
   id?: string
   shortLinkId: string
   clickedAt?: Date | string
-  referrer?: string | null
-  userAgent?: string | null
-  ipHash?: string | null
+  countryCode?: string | null
+  regionCode?: string | null
+  deviceType?: $Enums.ClickDeviceType
+  osFamily?: string | null
+  browserFamily?: string | null
+  referrerHost?: string | null
+  language?: string | null
+  utmSource?: string | null
+  utmMedium?: string | null
+  utmCampaign?: string | null
+  utmContent?: string | null
+  isBot?: boolean
+  visitorDayHash?: string | null
 }
 
 export type ClickEventUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   clickedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  referrer?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  userAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  ipHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  countryCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  regionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deviceType?: Prisma.EnumClickDeviceTypeFieldUpdateOperationsInput | $Enums.ClickDeviceType
+  osFamily?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  browserFamily?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referrerHost?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  language?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  utmSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  utmMedium?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  utmCampaign?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  utmContent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isBot?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  visitorDayHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   shortLink?: Prisma.ShortLinkUpdateOneRequiredWithoutClickEventsNestedInput
 }
 
@@ -271,35 +421,75 @@ export type ClickEventUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   shortLinkId?: Prisma.StringFieldUpdateOperationsInput | string
   clickedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  referrer?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  userAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  ipHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  countryCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  regionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deviceType?: Prisma.EnumClickDeviceTypeFieldUpdateOperationsInput | $Enums.ClickDeviceType
+  osFamily?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  browserFamily?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referrerHost?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  language?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  utmSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  utmMedium?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  utmCampaign?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  utmContent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isBot?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  visitorDayHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type ClickEventCreateManyInput = {
   id?: string
   shortLinkId: string
   clickedAt?: Date | string
-  referrer?: string | null
-  userAgent?: string | null
-  ipHash?: string | null
+  countryCode?: string | null
+  regionCode?: string | null
+  deviceType?: $Enums.ClickDeviceType
+  osFamily?: string | null
+  browserFamily?: string | null
+  referrerHost?: string | null
+  language?: string | null
+  utmSource?: string | null
+  utmMedium?: string | null
+  utmCampaign?: string | null
+  utmContent?: string | null
+  isBot?: boolean
+  visitorDayHash?: string | null
 }
 
 export type ClickEventUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   clickedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  referrer?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  userAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  ipHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  countryCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  regionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deviceType?: Prisma.EnumClickDeviceTypeFieldUpdateOperationsInput | $Enums.ClickDeviceType
+  osFamily?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  browserFamily?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referrerHost?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  language?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  utmSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  utmMedium?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  utmCampaign?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  utmContent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isBot?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  visitorDayHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type ClickEventUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   shortLinkId?: Prisma.StringFieldUpdateOperationsInput | string
   clickedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  referrer?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  userAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  ipHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  countryCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  regionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deviceType?: Prisma.EnumClickDeviceTypeFieldUpdateOperationsInput | $Enums.ClickDeviceType
+  osFamily?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  browserFamily?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referrerHost?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  language?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  utmSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  utmMedium?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  utmCampaign?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  utmContent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isBot?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  visitorDayHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type ClickEventListRelationFilter = {
@@ -316,27 +506,57 @@ export type ClickEventCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   shortLinkId?: Prisma.SortOrder
   clickedAt?: Prisma.SortOrder
-  referrer?: Prisma.SortOrder
-  userAgent?: Prisma.SortOrder
-  ipHash?: Prisma.SortOrder
+  countryCode?: Prisma.SortOrder
+  regionCode?: Prisma.SortOrder
+  deviceType?: Prisma.SortOrder
+  osFamily?: Prisma.SortOrder
+  browserFamily?: Prisma.SortOrder
+  referrerHost?: Prisma.SortOrder
+  language?: Prisma.SortOrder
+  utmSource?: Prisma.SortOrder
+  utmMedium?: Prisma.SortOrder
+  utmCampaign?: Prisma.SortOrder
+  utmContent?: Prisma.SortOrder
+  isBot?: Prisma.SortOrder
+  visitorDayHash?: Prisma.SortOrder
 }
 
 export type ClickEventMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   shortLinkId?: Prisma.SortOrder
   clickedAt?: Prisma.SortOrder
-  referrer?: Prisma.SortOrder
-  userAgent?: Prisma.SortOrder
-  ipHash?: Prisma.SortOrder
+  countryCode?: Prisma.SortOrder
+  regionCode?: Prisma.SortOrder
+  deviceType?: Prisma.SortOrder
+  osFamily?: Prisma.SortOrder
+  browserFamily?: Prisma.SortOrder
+  referrerHost?: Prisma.SortOrder
+  language?: Prisma.SortOrder
+  utmSource?: Prisma.SortOrder
+  utmMedium?: Prisma.SortOrder
+  utmCampaign?: Prisma.SortOrder
+  utmContent?: Prisma.SortOrder
+  isBot?: Prisma.SortOrder
+  visitorDayHash?: Prisma.SortOrder
 }
 
 export type ClickEventMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   shortLinkId?: Prisma.SortOrder
   clickedAt?: Prisma.SortOrder
-  referrer?: Prisma.SortOrder
-  userAgent?: Prisma.SortOrder
-  ipHash?: Prisma.SortOrder
+  countryCode?: Prisma.SortOrder
+  regionCode?: Prisma.SortOrder
+  deviceType?: Prisma.SortOrder
+  osFamily?: Prisma.SortOrder
+  browserFamily?: Prisma.SortOrder
+  referrerHost?: Prisma.SortOrder
+  language?: Prisma.SortOrder
+  utmSource?: Prisma.SortOrder
+  utmMedium?: Prisma.SortOrder
+  utmCampaign?: Prisma.SortOrder
+  utmContent?: Prisma.SortOrder
+  isBot?: Prisma.SortOrder
+  visitorDayHash?: Prisma.SortOrder
 }
 
 export type ClickEventCreateNestedManyWithoutShortLinkInput = {
@@ -381,20 +601,44 @@ export type ClickEventUncheckedUpdateManyWithoutShortLinkNestedInput = {
   deleteMany?: Prisma.ClickEventScalarWhereInput | Prisma.ClickEventScalarWhereInput[]
 }
 
+export type EnumClickDeviceTypeFieldUpdateOperationsInput = {
+  set?: $Enums.ClickDeviceType
+}
+
 export type ClickEventCreateWithoutShortLinkInput = {
   id?: string
   clickedAt?: Date | string
-  referrer?: string | null
-  userAgent?: string | null
-  ipHash?: string | null
+  countryCode?: string | null
+  regionCode?: string | null
+  deviceType?: $Enums.ClickDeviceType
+  osFamily?: string | null
+  browserFamily?: string | null
+  referrerHost?: string | null
+  language?: string | null
+  utmSource?: string | null
+  utmMedium?: string | null
+  utmCampaign?: string | null
+  utmContent?: string | null
+  isBot?: boolean
+  visitorDayHash?: string | null
 }
 
 export type ClickEventUncheckedCreateWithoutShortLinkInput = {
   id?: string
   clickedAt?: Date | string
-  referrer?: string | null
-  userAgent?: string | null
-  ipHash?: string | null
+  countryCode?: string | null
+  regionCode?: string | null
+  deviceType?: $Enums.ClickDeviceType
+  osFamily?: string | null
+  browserFamily?: string | null
+  referrerHost?: string | null
+  language?: string | null
+  utmSource?: string | null
+  utmMedium?: string | null
+  utmCampaign?: string | null
+  utmContent?: string | null
+  isBot?: boolean
+  visitorDayHash?: string | null
 }
 
 export type ClickEventCreateOrConnectWithoutShortLinkInput = {
@@ -430,41 +674,91 @@ export type ClickEventScalarWhereInput = {
   id?: Prisma.UuidFilter<"ClickEvent"> | string
   shortLinkId?: Prisma.UuidFilter<"ClickEvent"> | string
   clickedAt?: Prisma.DateTimeFilter<"ClickEvent"> | Date | string
-  referrer?: Prisma.StringNullableFilter<"ClickEvent"> | string | null
-  userAgent?: Prisma.StringNullableFilter<"ClickEvent"> | string | null
-  ipHash?: Prisma.StringNullableFilter<"ClickEvent"> | string | null
+  countryCode?: Prisma.StringNullableFilter<"ClickEvent"> | string | null
+  regionCode?: Prisma.StringNullableFilter<"ClickEvent"> | string | null
+  deviceType?: Prisma.EnumClickDeviceTypeFilter<"ClickEvent"> | $Enums.ClickDeviceType
+  osFamily?: Prisma.StringNullableFilter<"ClickEvent"> | string | null
+  browserFamily?: Prisma.StringNullableFilter<"ClickEvent"> | string | null
+  referrerHost?: Prisma.StringNullableFilter<"ClickEvent"> | string | null
+  language?: Prisma.StringNullableFilter<"ClickEvent"> | string | null
+  utmSource?: Prisma.StringNullableFilter<"ClickEvent"> | string | null
+  utmMedium?: Prisma.StringNullableFilter<"ClickEvent"> | string | null
+  utmCampaign?: Prisma.StringNullableFilter<"ClickEvent"> | string | null
+  utmContent?: Prisma.StringNullableFilter<"ClickEvent"> | string | null
+  isBot?: Prisma.BoolFilter<"ClickEvent"> | boolean
+  visitorDayHash?: Prisma.StringNullableFilter<"ClickEvent"> | string | null
 }
 
 export type ClickEventCreateManyShortLinkInput = {
   id?: string
   clickedAt?: Date | string
-  referrer?: string | null
-  userAgent?: string | null
-  ipHash?: string | null
+  countryCode?: string | null
+  regionCode?: string | null
+  deviceType?: $Enums.ClickDeviceType
+  osFamily?: string | null
+  browserFamily?: string | null
+  referrerHost?: string | null
+  language?: string | null
+  utmSource?: string | null
+  utmMedium?: string | null
+  utmCampaign?: string | null
+  utmContent?: string | null
+  isBot?: boolean
+  visitorDayHash?: string | null
 }
 
 export type ClickEventUpdateWithoutShortLinkInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   clickedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  referrer?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  userAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  ipHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  countryCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  regionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deviceType?: Prisma.EnumClickDeviceTypeFieldUpdateOperationsInput | $Enums.ClickDeviceType
+  osFamily?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  browserFamily?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referrerHost?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  language?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  utmSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  utmMedium?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  utmCampaign?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  utmContent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isBot?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  visitorDayHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type ClickEventUncheckedUpdateWithoutShortLinkInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   clickedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  referrer?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  userAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  ipHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  countryCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  regionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deviceType?: Prisma.EnumClickDeviceTypeFieldUpdateOperationsInput | $Enums.ClickDeviceType
+  osFamily?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  browserFamily?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referrerHost?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  language?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  utmSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  utmMedium?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  utmCampaign?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  utmContent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isBot?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  visitorDayHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type ClickEventUncheckedUpdateManyWithoutShortLinkInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   clickedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  referrer?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  userAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  ipHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  countryCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  regionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deviceType?: Prisma.EnumClickDeviceTypeFieldUpdateOperationsInput | $Enums.ClickDeviceType
+  osFamily?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  browserFamily?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referrerHost?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  language?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  utmSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  utmMedium?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  utmCampaign?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  utmContent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isBot?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  visitorDayHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 
@@ -473,9 +767,19 @@ export type ClickEventSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   id?: boolean
   shortLinkId?: boolean
   clickedAt?: boolean
-  referrer?: boolean
-  userAgent?: boolean
-  ipHash?: boolean
+  countryCode?: boolean
+  regionCode?: boolean
+  deviceType?: boolean
+  osFamily?: boolean
+  browserFamily?: boolean
+  referrerHost?: boolean
+  language?: boolean
+  utmSource?: boolean
+  utmMedium?: boolean
+  utmCampaign?: boolean
+  utmContent?: boolean
+  isBot?: boolean
+  visitorDayHash?: boolean
   shortLink?: boolean | Prisma.ShortLinkDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["clickEvent"]>
 
@@ -483,9 +787,19 @@ export type ClickEventSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ex
   id?: boolean
   shortLinkId?: boolean
   clickedAt?: boolean
-  referrer?: boolean
-  userAgent?: boolean
-  ipHash?: boolean
+  countryCode?: boolean
+  regionCode?: boolean
+  deviceType?: boolean
+  osFamily?: boolean
+  browserFamily?: boolean
+  referrerHost?: boolean
+  language?: boolean
+  utmSource?: boolean
+  utmMedium?: boolean
+  utmCampaign?: boolean
+  utmContent?: boolean
+  isBot?: boolean
+  visitorDayHash?: boolean
   shortLink?: boolean | Prisma.ShortLinkDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["clickEvent"]>
 
@@ -493,9 +807,19 @@ export type ClickEventSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ex
   id?: boolean
   shortLinkId?: boolean
   clickedAt?: boolean
-  referrer?: boolean
-  userAgent?: boolean
-  ipHash?: boolean
+  countryCode?: boolean
+  regionCode?: boolean
+  deviceType?: boolean
+  osFamily?: boolean
+  browserFamily?: boolean
+  referrerHost?: boolean
+  language?: boolean
+  utmSource?: boolean
+  utmMedium?: boolean
+  utmCampaign?: boolean
+  utmContent?: boolean
+  isBot?: boolean
+  visitorDayHash?: boolean
   shortLink?: boolean | Prisma.ShortLinkDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["clickEvent"]>
 
@@ -503,12 +827,22 @@ export type ClickEventSelectScalar = {
   id?: boolean
   shortLinkId?: boolean
   clickedAt?: boolean
-  referrer?: boolean
-  userAgent?: boolean
-  ipHash?: boolean
+  countryCode?: boolean
+  regionCode?: boolean
+  deviceType?: boolean
+  osFamily?: boolean
+  browserFamily?: boolean
+  referrerHost?: boolean
+  language?: boolean
+  utmSource?: boolean
+  utmMedium?: boolean
+  utmCampaign?: boolean
+  utmContent?: boolean
+  isBot?: boolean
+  visitorDayHash?: boolean
 }
 
-export type ClickEventOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "shortLinkId" | "clickedAt" | "referrer" | "userAgent" | "ipHash", ExtArgs["result"]["clickEvent"]>
+export type ClickEventOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "shortLinkId" | "clickedAt" | "countryCode" | "regionCode" | "deviceType" | "osFamily" | "browserFamily" | "referrerHost" | "language" | "utmSource" | "utmMedium" | "utmCampaign" | "utmContent" | "isBot" | "visitorDayHash", ExtArgs["result"]["clickEvent"]>
 export type ClickEventInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   shortLink?: boolean | Prisma.ShortLinkDefaultArgs<ExtArgs>
 }
@@ -528,9 +862,19 @@ export type $ClickEventPayload<ExtArgs extends runtime.Types.Extensions.Internal
     id: string
     shortLinkId: string
     clickedAt: Date
-    referrer: string | null
-    userAgent: string | null
-    ipHash: string | null
+    countryCode: string | null
+    regionCode: string | null
+    deviceType: $Enums.ClickDeviceType
+    osFamily: string | null
+    browserFamily: string | null
+    referrerHost: string | null
+    language: string | null
+    utmSource: string | null
+    utmMedium: string | null
+    utmCampaign: string | null
+    utmContent: string | null
+    isBot: boolean
+    visitorDayHash: string | null
   }, ExtArgs["result"]["clickEvent"]>
   composites: {}
 }
@@ -958,9 +1302,19 @@ export interface ClickEventFieldRefs {
   readonly id: Prisma.FieldRef<"ClickEvent", 'String'>
   readonly shortLinkId: Prisma.FieldRef<"ClickEvent", 'String'>
   readonly clickedAt: Prisma.FieldRef<"ClickEvent", 'DateTime'>
-  readonly referrer: Prisma.FieldRef<"ClickEvent", 'String'>
-  readonly userAgent: Prisma.FieldRef<"ClickEvent", 'String'>
-  readonly ipHash: Prisma.FieldRef<"ClickEvent", 'String'>
+  readonly countryCode: Prisma.FieldRef<"ClickEvent", 'String'>
+  readonly regionCode: Prisma.FieldRef<"ClickEvent", 'String'>
+  readonly deviceType: Prisma.FieldRef<"ClickEvent", 'ClickDeviceType'>
+  readonly osFamily: Prisma.FieldRef<"ClickEvent", 'String'>
+  readonly browserFamily: Prisma.FieldRef<"ClickEvent", 'String'>
+  readonly referrerHost: Prisma.FieldRef<"ClickEvent", 'String'>
+  readonly language: Prisma.FieldRef<"ClickEvent", 'String'>
+  readonly utmSource: Prisma.FieldRef<"ClickEvent", 'String'>
+  readonly utmMedium: Prisma.FieldRef<"ClickEvent", 'String'>
+  readonly utmCampaign: Prisma.FieldRef<"ClickEvent", 'String'>
+  readonly utmContent: Prisma.FieldRef<"ClickEvent", 'String'>
+  readonly isBot: Prisma.FieldRef<"ClickEvent", 'Boolean'>
+  readonly visitorDayHash: Prisma.FieldRef<"ClickEvent", 'String'>
 }
     
 

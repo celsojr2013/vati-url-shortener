@@ -1,4 +1,4 @@
-import { KeyRounded, LinkRounded, LogoutRounded, PeopleAltRounded } from "@mui/icons-material";
+import { BarChartRounded, KeyRounded, LinkRounded, LogoutRounded, PeopleAltRounded } from "@mui/icons-material";
 import { Box, Button, Container, Stack, Typography } from "@mui/material";
 import { auth, signOut } from "@/auth";
 
@@ -11,6 +11,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
           <Typography variant="h6" sx={{ fontWeight: 800 }}>vati<span className="brand-dot">.</span>links</Typography>
           <Stack component="nav" direction="row" spacing={1}>
             <Button href="/dashboard/links" color="inherit" startIcon={<LinkRounded />}>Links</Button>
+            <Button href="/dashboard/analytics" color="inherit" startIcon={<BarChartRounded />}>Estatísticas</Button>
             <Button href="/dashboard/api-keys" color="inherit" startIcon={<KeyRounded />}>API</Button>
             {session?.user.role === "ADMIN" && <Button href="/dashboard/users" color="inherit" startIcon={<PeopleAltRounded />}>Usuários</Button>}
           </Stack>

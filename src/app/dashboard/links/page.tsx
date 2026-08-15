@@ -1,4 +1,4 @@
-import { LinkOffRounded, OpenInNewRounded, ToggleOnRounded } from "@mui/icons-material";
+import { BarChartRounded, LinkOffRounded, OpenInNewRounded, ToggleOnRounded } from "@mui/icons-material";
 import { Box, Button, Chip, Paper, Stack, Typography } from "@mui/material";
 import QRCode from "qrcode";
 import { buildShortUrl } from "@/domain/short-links";
@@ -88,6 +88,12 @@ export default async function LinksPage() {
 
               <Stack direction="row" spacing={1} sx={{ alignItems: "center", flexWrap: "wrap" }}>
                 <Chip label={`${link.clickCount.toString()} cliques`} />
+                <Button
+                  startIcon={<BarChartRounded />}
+                  href={`/dashboard/analytics?linkId=${encodeURIComponent(link.id)}`}
+                >
+                  Estatísticas
+                </Button>
                 <CopyUrlButton url={link.shortUrl} />
                 <Button startIcon={<OpenInNewRounded />} href={link.shortUrl} target="_blank">Abrir</Button>
                 <EditLinkDialog link={link} />

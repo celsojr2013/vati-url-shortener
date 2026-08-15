@@ -18,6 +18,14 @@ enum ApiKeyScope {
   LINKS_ADMIN
 }
 
+enum ClickDeviceType {
+  UNKNOWN
+  DESKTOP
+  MOBILE
+  TABLET
+  BOT
+}
+
 model User {
   id           String   @id @default(uuid()) @db.Uuid
   name         String
@@ -114,13 +122,27 @@ model ShortLink {
 }
 
 model ClickEvent {
-  id          String    @id @default(uuid()) @db.Uuid
-  shortLinkId String    @db.Uuid
-  clickedAt   DateTime  @default(now())
-  referrer    String?
-  userAgent   String?
-  ipHash      String?
-  shortLink   ShortLink @relation(fields: [shortLinkId], references: [id], onDelete: Cascade)
+  id             String          @id @default(uuid()) @db.Uuid
+  shortLinkId    String          @db.Uuid
+  clickedAt      DateTime        @default(now())
+  countryCode    String?         @db.VarChar(2)
+  regionCode     String?         @db.VarChar(32)
+  deviceType     ClickDeviceType @default(UNKNOWN)
+  osFamily       String?         @db.VarChar(32)
+  browserFamily  String?         @db.VarChar(32)
+  referrerHost   String?         @db.VarChar(253)
+  language       String?         @db.VarChar(16)
+  utmSource      String?         @db.VarChar(100)
+  utmMedium      String?         @db.VarChar(100)
+  utmCampaign    String?         @db.VarChar(100)
+  utmContent     String?         @db.VarChar(100)
+  isBot          Boolean         @default(false)
+  visitorDayHash String?         @db.VarChar(64)
+  shortLink      ShortLink       @relation(fields: [shortLinkId], references: [id], onDelete: Cascade)
 
   @@index([shortLinkId, clickedAt])
+  @@index([clickedAt])
+  @@index([shortLinkId, countryCode])
+  @@index([shortLinkId, deviceType])
+  @@index([shortLinkId, visitorDayHash])
 }

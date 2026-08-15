@@ -168,9 +168,19 @@ export const ClickEventScalarFieldEnum = {
   id: 'id',
   shortLinkId: 'shortLinkId',
   clickedAt: 'clickedAt',
-  referrer: 'referrer',
-  userAgent: 'userAgent',
-  ipHash: 'ipHash'
+  countryCode: 'countryCode',
+  regionCode: 'regionCode',
+  deviceType: 'deviceType',
+  osFamily: 'osFamily',
+  browserFamily: 'browserFamily',
+  referrerHost: 'referrerHost',
+  language: 'language',
+  utmSource: 'utmSource',
+  utmMedium: 'utmMedium',
+  utmCampaign: 'utmCampaign',
+  utmContent: 'utmContent',
+  isBot: 'isBot',
+  visitorDayHash: 'visitorDayHash'
 } as const
 
 export type ClickEventScalarFieldEnum = (typeof ClickEventScalarFieldEnum)[keyof typeof ClickEventScalarFieldEnum]

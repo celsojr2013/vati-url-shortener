@@ -89,9 +89,30 @@ test("admin cria usuário e link pela interface", async ({ page }) => {
   await page.getByRole("button", { name: "Salvar alterações" }).click();
   await expect(page.getByText("Link E2E editado")).toBeVisible();
 
-  const response = await page.request.get(`/${slug}`, { maxRedirects: 0 });
+  const response = await page.request.get(`/${slug}?utm_source=instagram&utm_campaign=e2e`, {
+    maxRedirects: 0,
+    headers: {
+      "user-agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) Version/17.5 Mobile Safari/604.1",
+      referer: "https://www.instagram.com/campanha/post?private=value",
+      "accept-language": "pt-BR,pt;q=0.9",
+      "x-forwarded-for": "203.0.113.42",
+      "cf-ipcountry": "BR",
+      "x-geo-region": "SP",
+    },
+  });
   expect(response.status()).toBe(302);
   expect(response.headers().location).toBe("https://vati.rocks/editado");
+
+  await linkCard.getByRole("link", { name: "Estatísticas" }).click();
+  await expect(page.getByRole("heading", { name: "Estatísticas" })).toBeVisible();
+  await expect(page.getByText("Cliques totais").locator("..")).toContainText("1");
+  await expect(page.getByText("Eventos analisados").locator("..")).toContainText("1");
+  await expect(page.getByText("BR")).toBeVisible();
+  await expect(page.getByText("Mobile")).toBeVisible();
+  await expect(page.getByText("www.instagram.com")).toBeVisible();
+  await expect(page.getByText("e2e", { exact: true })).toBeVisible();
+
+  await page.getByRole("link", { name: "Links" }).click();
 
   await page.getByRole("link", { name: "API" }).click();
   await page.getByLabel("Nome da chave").fill("Chave E2E");

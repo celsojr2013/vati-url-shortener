@@ -1072,9 +1072,19 @@ export const ClickEventScalarFieldEnum = {
   id: 'id',
   shortLinkId: 'shortLinkId',
   clickedAt: 'clickedAt',
-  referrer: 'referrer',
-  userAgent: 'userAgent',
-  ipHash: 'ipHash'
+  countryCode: 'countryCode',
+  regionCode: 'regionCode',
+  deviceType: 'deviceType',
+  osFamily: 'osFamily',
+  browserFamily: 'browserFamily',
+  referrerHost: 'referrerHost',
+  language: 'language',
+  utmSource: 'utmSource',
+  utmMedium: 'utmMedium',
+  utmCampaign: 'utmCampaign',
+  utmContent: 'utmContent',
+  isBot: 'isBot',
+  visitorDayHash: 'visitorDayHash'
 } as const
 
 export type ClickEventScalarFieldEnum = (typeof ClickEventScalarFieldEnum)[keyof typeof ClickEventScalarFieldEnum]
@@ -1228,6 +1238,20 @@ export type BigIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 
  * Reference to a field of type 'BigInt[]'
  */
 export type ListBigIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BigInt[]'>
+    
+
+
+/**
+ * Reference to a field of type 'ClickDeviceType'
+ */
+export type EnumClickDeviceTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ClickDeviceType'>
+    
+
+
+/**
+ * Reference to a field of type 'ClickDeviceType[]'
+ */
+export type ListEnumClickDeviceTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ClickDeviceType[]'>
     
 
 

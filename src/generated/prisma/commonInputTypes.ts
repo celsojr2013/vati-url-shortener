@@ -324,6 +324,23 @@ export type BigIntWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedBigIntFilter<$PrismaModel>
 }
 
+export type EnumClickDeviceTypeFilter<$PrismaModel = never> = {
+  equals?: $Enums.ClickDeviceType | Prisma.EnumClickDeviceTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.ClickDeviceType[] | Prisma.ListEnumClickDeviceTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ClickDeviceType[] | Prisma.ListEnumClickDeviceTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumClickDeviceTypeFilter<$PrismaModel> | $Enums.ClickDeviceType
+}
+
+export type EnumClickDeviceTypeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.ClickDeviceType | Prisma.EnumClickDeviceTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.ClickDeviceType[] | Prisma.ListEnumClickDeviceTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ClickDeviceType[] | Prisma.ListEnumClickDeviceTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumClickDeviceTypeWithAggregatesFilter<$PrismaModel> | $Enums.ClickDeviceType
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumClickDeviceTypeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumClickDeviceTypeFilter<$PrismaModel>
+}
+
 export type NestedUuidFilter<$PrismaModel = never> = {
   equals?: string | Prisma.StringFieldRefInput<$PrismaModel>
   in?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
@@ -614,6 +631,23 @@ export type NestedBigIntWithAggregatesFilter<$PrismaModel = never> = {
   _sum?: Prisma.NestedBigIntFilter<$PrismaModel>
   _min?: Prisma.NestedBigIntFilter<$PrismaModel>
   _max?: Prisma.NestedBigIntFilter<$PrismaModel>
+}
+
+export type NestedEnumClickDeviceTypeFilter<$PrismaModel = never> = {
+  equals?: $Enums.ClickDeviceType | Prisma.EnumClickDeviceTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.ClickDeviceType[] | Prisma.ListEnumClickDeviceTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ClickDeviceType[] | Prisma.ListEnumClickDeviceTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumClickDeviceTypeFilter<$PrismaModel> | $Enums.ClickDeviceType
+}
+
+export type NestedEnumClickDeviceTypeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.ClickDeviceType | Prisma.EnumClickDeviceTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.ClickDeviceType[] | Prisma.ListEnumClickDeviceTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ClickDeviceType[] | Prisma.ListEnumClickDeviceTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumClickDeviceTypeWithAggregatesFilter<$PrismaModel> | $Enums.ClickDeviceType
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumClickDeviceTypeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumClickDeviceTypeFilter<$PrismaModel>
 }
 
 
